@@ -1,0 +1,83 @@
+# generated: 2026-02-01
+# project: realtech2
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: docs/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: 2026-02-01
+project: realtech2
+project_key: NOKEY
+tracking_system: file-system
+story_location: docs/implementation-artifacts
+
+development_status:
+  # Epic 1: Project Foundation & Core Prediction API
+  epic-1: in-progress
+  1-1-project-scaffolding-development-environment: review
+  1-2-spatial-data-layer-with-duckdb: review
+  1-3-ml-model-loading-prediction-service: review
+  1-4-health-check-endpoint: review
+  1-5-predict-endpoint: done
+  epic-1-retrospective: optional
+
+  # Epic 2: Market Intelligence & Investment Signals
+  epic-2: done
+  2-1-sir-compartment-classification-service: done
+  2-2-market-metrics-service: done
+  2-3-investment-signal-service: done
+  2-4-lsoa-summary-endpoint: done
+  epic-2-retrospective: optional
+
+  # Epic 3: Interactive Map Visualization
+  epic-3: in-progress
+  3-1-map-container-mapbox-integration: review
+  3-2-lsoa-boundary-layer: review
+  3-3-market-heat-coloring: review
+  3-4-lsoa-detail-panel: review
+  3-5-map-tiles-endpoint: review
+  epic-3-retrospective: optional
+
+  # Epic 4: Platform Trust & Transparency
+  epic-4: in-progress
+  4-1-structured-error-responses: review
+  4-2-methodology-summary-component: review
+  4-3-disclaimer-footer: review
+  epic-4-retrospective: optional
+
+  # Epic 5: Data Pipeline & Model Lifecycle
+  epic-5: in-progress
+  5-1-land-registry-data-ingestion: review
+  5-2-feature-engineering-pipeline: review
+  5-3-model-training-pipeline: review
+  5-4-model-validation-pipeline: review
+  5-5-prediction-export-deployment: review
+  epic-5-retrospective: optional

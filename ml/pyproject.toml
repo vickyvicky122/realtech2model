@@ -1,0 +1,45 @@
+[project]
+name = "realtech2-ml"
+version = "0.1.0"
+description = "ML training pipeline for realtech2 property valuation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2.0",
+    "numpy>=2.0.0",
+    "scikit-learn>=1.6.0",
+    "xgboost>=2.1.0",
+    "geopandas>=1.0.0",
+    "duckdb>=1.1.0",
+    "pyarrow>=18.0.0",
+    "joblib>=1.4.0",
+    "requests>=2.31.0",
+    "loguru>=0.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "jupyter>=1.1.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+ingest-land-registry = "src.data.cli:main"
+create-features = "src.features.cli:main"
+train-model = "src.models.cli:main"
+validate-model = "src.validation.cli:main"
+deploy-model = "src.export.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["src"]
+python_files = ["test_*.py"]

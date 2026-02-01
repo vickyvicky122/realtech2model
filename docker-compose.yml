@@ -1,0 +1,78 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=realtech2
+      - POSTGRES_PASSWORD=realtech2
+      - POSTGRES_DB=realtech2
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - LOG_LEVEL=INFO
+      - LOG_FORMAT=human
+    volumes:
+      - ./api/src:/app/src:ro
+      - ./api/data:/app/data:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000/api
+      - VITE_MAPBOX_TOKEN=pk.eyJ1Ijoidmlja3l3aW5uZXIiLCJhIjoiY21sMzY2aGhmMGp3eDNsc2U1cGZic2huMyJ9.rCudxJFYoslHEeKOFpQ-Lw
+      - VITE_LSOA_TILESET_URL=mapbox://vickywinner.7qlvcdii
+      - VITE_LSOA_SOURCE_LAYER=lsoa-boundaries-amjgam
+    volumes:
+      - ./web/src:/app/src:ro
+      - ./web/public:/app/public:ro
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=realtech2
+      - POSTGRES_PASSWORD=realtech2
+      - POSTGRES_DB=realtech2
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U realtech2 -d realtech2"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
